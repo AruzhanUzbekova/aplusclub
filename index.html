@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IELTS Academic: пробный тест (открытая версия)</title>
+<style>
+:root{--bg:#eef1f5;--card:#fff;--ink:#1b2430;--mute:#5c6879;--line:#d3dae3;--acc:#c8102e;--accink:#fff;--ok:#1d7a46;--bad:#b3322d;--bar:#1b2430;--barink:#fff;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141b;--card:#18202a;--ink:#e6ebf2;--mute:#97a3b4;--line:#2b3542;--acc:#ff5a73;--accink:#1a0a0e;--ok:#5fd08e;--bad:#ff8c85;--bar:#0a0e13;--barink:#e6ebf2;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f141b;--card:#18202a;--ink:#e6ebf2;--mute:#97a3b4;--line:#2b3542;--acc:#ff5a73;--accink:#1a0a0e;--ok:#5fd08e;--bad:#ff8c85;--bar:#0a0e13;--barink:#e6ebf2;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--bar);color:var(--barink);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header b{margin-right:auto;font-size:1.05rem}
+.tab{font:inherit;background:transparent;color:var(--barink);border:1px solid #fff4;border-radius:8px;padding:6px 12px;cursor:pointer}
+.tab.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+#clock{font-variant-numeric:tabular-nums;font-weight:700;min-width:64px;text-align:right}
+main{max-width:1060px;margin:0 auto;padding:18px 14px 50px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:1.3rem}h3{margin:0 0 8px;font-size:1.1rem}
+.mute{color:var(--mute);font-size:.93rem}
+.btn{font:inherit;font-weight:600;background:var(--acc);color:var(--accink);border:0;border-radius:9px;padding:10px 20px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4}
+.btn:focus-visible,.tab:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hide{display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.pass{font-family:Georgia,"Times New Roman",serif;max-height:540px;overflow:auto;padding-right:8px}
+.pass p{margin:0 0 12px}
+.q{padding:10px 0;border-top:1px solid var(--line)}
+.q:first-child{border-top:0}
+select,input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 9px;max-width:100%;margin-top:6px}
+input[type=text]{width:12em}
+.good{color:var(--ok);font-weight:600}.wrong{color:var(--bad);font-weight:600}
+textarea{width:100%;min-height:340px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;resize:vertical}
+.big{font-size:3rem;font-weight:800;color:var(--acc);line-height:1}
+.cue{font-family:Georgia,serif;border-left:4px solid var(--acc);padding:4px 14px;margin:10px 0}
+.cue ul{margin:6px 0 0;padding-left:20px}
+#cert{position:relative;margin-bottom:16px;padding:34px 26px 26px;text-align:center;color:#1a2238;font-family:Georgia,"Times New Roman",serif;border-radius:10px;background:radial-gradient(circle at 50% 0,#fffef9 0,#f7f0dc 70%),#f7f0dc;border:8px double #1a2238;box-shadow:inset 0 0 0 4px #f7f0dc,inset 0 0 0 6px #b8923a,0 10px 30px #0004;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#cert::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#b8923a14 0 2px,transparent 2px 10px);pointer-events:none}
+#cert>*{position:relative}
+#cert .top{font:600 .72rem system-ui,sans-serif;letter-spacing:.3em;color:#8a6a1f}
+#cert .ch{font-size:2rem;letter-spacing:.14em;font-weight:700;margin:6px 0 2px;line-height:1.15}
+#cert .cs{font:.72rem system-ui,sans-serif;color:#6a6f7d;letter-spacing:.06em}
+#cert .rule{height:2px;width:120px;margin:14px auto;background:linear-gradient(90deg,transparent,#b8923a,transparent)}
+#cert .it{font-style:italic;color:#4a5064}
+#cert .cn{font-size:2.3rem;font-style:italic;font-weight:700;margin:4px 0;word-break:break-word}
+#cert .scores{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+#cert .sc{width:80px}
+#cert .sc b{display:flex;align-items:center;justify-content:center;width:62px;height:62px;margin:0 auto 4px;border-radius:50%;border:2px solid #b8923a;background:#fffef9;font-size:1.3rem}
+#cert .sc span{font:600 .64rem system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6a6f7d}
+#cert .medal{width:132px;height:132px;margin:6px auto 8px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#f6df9b,#c9a24a 60%,#9a762a);box-shadow:0 0 0 5px #fffef9,0 0 0 7px #b8923a,0 6px 14px #0004}
+#cert .medal b{font-size:2.7rem;line-height:1}
+#cert .medal small{font:700 .58rem system-ui,sans-serif;letter-spacing:.15em}
+#cert .meta{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:14px;font-size:.95rem}
+#cert .meta i{display:block;font:normal 600 .6rem system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a6a1f}
+#cert .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:22px;text-align:left}
+#cert .sig{flex:1;max-width:210px;font-style:italic;font-size:1.3rem;border-bottom:1px solid #1a2238;padding-bottom:2px}
+#cert .sig small{display:block;font:normal .6rem system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#6a6f7d}
+#cert .cf{font:.66rem/1.4 system-ui,sans-serif;color:#6a6f7d;margin:14px auto 0;max-width:480px}
+@media print{@page{size:A4 landscape;margin:8mm}body *{visibility:hidden}#cert,#cert *{visibility:visible}#cert{position:absolute;left:0;top:0;width:100%;box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+<b>IELTS Academic: пробный тест</b>
+<button class="tab on" data-t="l">Listening</button>
+<button class="tab" data-t="r">Reading</button>
+<button class="tab" data-t="w">Writing</button>
+<button class="tab" data-t="s">Speaking</button>
+<small style="opacity:.7">Осталось</small> <span id="clock">--:--</span> <small style="opacity:.7">Всего</small> <span id="total" style="font-variant-numeric:tabular-nums;font-weight:700">00:00</span>
+</header>
+<main>
+
+<section id="l">
+<div class="card" id="lintro">
+<h2>Listening</h2>
+<p>2 части, 10 вопросов, около 8 минут. Перед каждой частью даётся 20 секунд, чтобы прочитать вопросы. Запись звучит один раз, остановить или перемотать её нельзя. После записи есть 15 секунд на проверку ответов.</p>
+<p class="mute">Включите звук и наденьте наушники. Запись озвучена голосом вашего браузера, поэтому она звучит менее естественно, чем на экзамене, и акценты не меняются. В полном экзамене 4 части и 40 вопросов.</p>
+<button class="btn" id="lstart">Начать Listening</button>
+</div>
+<div class="card hide" id="lstat" aria-live="polite"><b id="lmsg"></b></div>
+<div id="lbody" class="hide"></div>
+<div class="card hide" id="lres" aria-live="polite"></div>
+<p class="hide" id="nx_l"><button class="btn" data-go="r">Дальше: Reading →</button></p>
+</section>
+
+<section id="r" class="hide">
+<div class="card" id="rintro">
+<h2>Reading</h2>
+<p>3 текста, 19 вопросов, 30 минут. Типы заданий как на экзамене: True / False / Not Given, Multiple Choice, Sentence Completion. Вернуться к тексту можно в любой момент, но таймер остановить нельзя. По окончании времени ответы отправятся автоматически.</p>
+<p class="mute">В полном экзамене 40 вопросов и 60 минут. Здесь сокращённая версия, поэтому балл примерный.</p>
+<button class="btn" id="rstart">Начать Reading</button>
+</div>
+<div id="rbody" class="hide"></div>
+<div class="card hide" id="rres" aria-live="polite"></div>
+<p class="hide" id="nx_r"><button class="btn" data-go="w">Дальше: Writing →</button></p>
+</section>
+
+<section id="w" class="hide">
+<div class="card">
+<h2>Writing, Task 1</h2>
+<p>20 минут, не менее 150 слов.</p>
+<div class="cue">The chart shows the percentage of adults in four countries who used public transport at least once a week in 2000 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</div>
+<div id="chart" style="overflow-x:auto"></div>
+<button class="btn" id="w1start">Начать Task 1</button>
+</div>
+<div class="card hide" id="w1box">
+<textarea id="essay1" style="min-height:240px" spellcheck="false" aria-label="Task 1" placeholder="Write your report here..."></textarea>
+<p><b id="wc1">0</b> слов <span class="mute">(минимум 150)</span></p>
+<button class="btn" id="wsend1">Как проверить мой текст</button>
+<div class="card hide" id="wres1" style="margin-top:14px" aria-live="polite"></div>
+<p class="hide" id="nx_w1" style="margin-top:12px"><button class="btn" data-go="#t2">Дальше: Task 2 ↓</button></p>
+</div>
+<div class="card" id="t2">
+<h2>Writing, Task 2</h2>
+<p>40 минут, не менее 250 слов.</p>
+<div class="cue">Some people think that universities should focus on teaching academic skills, while others believe they should prepare students for employment. Discuss both views and give your own opinion.</div>
+<button class="btn" id="wstart">Начать Writing</button>
+</div>
+<div class="card hide" id="wbox">
+<textarea id="essay" spellcheck="false" aria-label="Эссе" placeholder="Write your essay here..."></textarea>
+<p><b id="wc">0</b> слов <span class="mute" id="wh">(минимум 250)</span></p>
+<button class="btn" id="wsend">Как проверить мой текст</button> <button class="btn alt" id="wcopy">Скопировать эссе</button>
+<div class="card hide" id="wres" style="margin-top:14px" aria-live="polite"></div>
+<p class="hide" id="nx_w2" style="margin-top:12px"><button class="btn" data-go="s">Дальше: Speaking →</button></p>
+<p class="mute" id="wmsg">Скопируйте текст и проверьте его у преподавателя или в Claude по четырём критериям IELTS (Task Response, Coherence and Cohesion, Lexical Resource, Grammatical Range and Accuracy). Полученный band введите в блоке «Ввести баллы вручную» внизу страницы.</p>
+</div>
+</section>
+
+<section id="s" class="hide">
+<div class="card">
+<h2>Speaking, Part 2</h2>
+<p>1 минута на подготовку, затем 2 минуты монолога. Говорите вслух, лучше записывайте себя на телефон.</p>
+<div class="cue">Describe a time when you learned something new.
+<ul><li>what you learned</li><li>who or what helped you</li><li>why it was difficult</li></ul>
+and explain how you felt about it.</div>
+<button class="btn" id="sstart">Начать подготовку</button>
+<p class="mute" id="sstate"></p>
+<p class="mute">Запишите ответ вслух, затем впишите или вставьте его расшифровку ниже. Claude оценит Fluency and Coherence, Lexical Resource и Grammatical Range and Accuracy. Произношение по тексту оценить нельзя.</p>
+<textarea id="stext" style="min-height:200px" spellcheck="false" aria-label="Расшифровка ответа" placeholder="Type what you said..."></textarea>
+<p><button class="btn" id="ssend">Как проверить мой текст</button></p>
+<div class="card hide" id="sres" aria-live="polite"></div>
+<p class="hide" id="nx_s"><button class="btn" data-go="#overall">Смотреть итог и сертификат ↓</button></p>
+</div>
+</section>
+<div class="card" id="manual"><h3>Ввести баллы вручную</h3><p class="mute">Если вы проверили Writing и Speaking у преподавателя или в Claude, введите band, чтобы получить итог и сертификат.</p><label>Writing <input type="number" id="mw" min="0" max="9" step="0.5" style="width:5em"></label> <label>Speaking <input type="number" id="ms" min="0" max="9" step="0.5" style="width:5em"></label> <button class="btn" id="mset">Применить</button></div>
+<div class="card hide" id="overall" aria-live="polite"></div>
+<div id="certwrap" class="hide">
+<div class="card"><label>Имя в сертификате: <input id="cname" type="text" maxlength="40" placeholder="Name Surname"></label> <button class="btn" id="cprint">Печать / сохранить в PDF</button></div>
+<div id="cert" aria-label="Practice test certificate">
+<div class="top">IELTS-STYLE MOCK TEST</div>
+<div class="ch">CERTIFICATE OF PRACTICE</div>
+<div class="cs">UNOFFICIAL RESULT. NOT AN IELTS TEST REPORT FORM.</div>
+<div class="rule"></div>
+<div class="it">This is to certify that</div>
+<div class="cn" id="cn">Candidate</div>
+<div class="it">has completed a full practice test with the estimated results below</div>
+<div class="scores"><div class="sc"><b id="c1"></b><span>Listening</span></div><div class="sc"><b id="c2"></b><span>Reading</span></div><div class="sc"><b id="c3"></b><span>Writing</span></div><div class="sc"><b id="c4"></b><span>Speaking</span></div></div>
+<div class="medal"><b id="c5"></b><small>OVERALL BAND</small></div>
+<div class="it" id="cefr"></div>
+<div class="meta"><div><i>Date</i><span id="cd"></span></div><div><i>Total time</i><span id="ct"></span></div><div><i>Practice ID</i><span id="cid"></span></div></div>
+<div class="foot"><div class="sig">Claude<small>AI practice assessor</small></div><svg width="78" height="78" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="35" fill="#9a1b2f"/><circle cx="38" cy="38" r="29" fill="none" stroke="#f6df9b" stroke-width="1.5" stroke-dasharray="3 3"/><text x="38" y="35" text-anchor="middle" font-size="9" font-family="system-ui,sans-serif" font-weight="700" fill="#f6df9b" letter-spacing="1">PRACTICE</text><text x="38" y="48" text-anchor="middle" font-size="9" font-family="system-ui,sans-serif" font-weight="700" fill="#f6df9b" letter-spacing="1">SEAL</text></svg></div>
+<p class="cf">Listening and Reading are scaled estimates from a shortened test. Writing and Speaking were assessed by AI. This document has no legal force and cannot be used for visas, admissions or employment.</p>
+</div></div>
+<div class="card hide" id="hist"></div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const P=[
+{t:"The Return of the Urban Beehive",x:[
+"Over the past two decades, keeping bees on city rooftops has shifted from an eccentric hobby to a widespread movement. In London alone, the number of registered hives rose from around 1,700 in 2008 to more than 7,000 a decade later. Supporters argue that cities offer surprising advantages: parks, gardens and street trees flower in succession through most of the year, and urban areas use far fewer pesticides than intensive farmland. Some beekeepers report that city colonies produce more honey than those in the countryside.",
+"However, not everyone is convinced. Ecologists at a university in Bristol warn that the boom may be harming wild pollinators. Honeybees are managed animals, and a dense cluster of hives can use up nectar that bumblebees and solitary bees rely on. In one study, areas with many hives recorded fewer wild bee species. The researchers do not call for a ban, but they suggest that cities should plant more flowers before adding more colonies, and that residents who wish to help pollinators might do better by creating habitats for wild species."],
+q:[
+{k:"tf",q:"The number of registered hives in London more than quadrupled between 2008 and 2018.",a:"TRUE"},
+{k:"tf",q:"Urban beekeepers always produce more honey than rural ones.",a:"FALSE"},
+{k:"tf",q:"The Bristol researchers want urban beekeeping to be banned.",a:"FALSE"},
+{k:"tf",q:"Wild bees in cities are more numerous than honeybees.",a:"NOT GIVEN"},
+{k:"mc",q:"According to supporters, why do cities suit bees?",o:["Flowers are available for most of the year and pesticide use is lower.","Cities have more bumblebees to help honeybees.","Rooftops are warmer than the countryside.","City beekeepers receive government funding."],a:0},
+{k:"fill",q:"A dense cluster of hives may use up the ______ that wild bees depend on.",a:["nectar"]}]},
+{t:"Why We Forget",x:[
+"For more than a century, psychologists have studied why people forget. The German researcher Hermann Ebbinghaus, working in the 1880s, memorised lists of meaningless syllables and tested himself at intervals. He found that memory declined sharply within the first hour and then more slowly, a pattern now known as the forgetting curve. His results have been replicated many times.",
+"Modern research suggests that forgetting is not simply a failure of the brain. Some scientists argue that it is a useful process which allows the mind to discard irrelevant details and concentrate on information likely to matter in the future. People who remember almost everything, such as those with a rare condition called hyperthymesia, often find daily life exhausting.",
+"Several techniques can slow forgetting. Spaced repetition, in which material is reviewed at increasing intervals, has proved more effective than studying the same material in a single long session. Sleep also plays a role: experiments show that volunteers who slept after learning recalled significantly more than those who stayed awake for the same period."],
+q:[
+{k:"tf",q:"Ebbinghaus used meaningful words in his experiments.",a:"FALSE"},
+{k:"tf",q:"Memory declines most quickly during the first hour after learning.",a:"TRUE"},
+{k:"tf",q:"People with hyperthymesia perform better in examinations.",a:"NOT GIVEN"},
+{k:"mc",q:"Some scientists believe that forgetting is",o:["a sign of illness.","a helpful way of filtering information.","caused by lack of sleep.","unique to older people."],a:1},
+{k:"mc",q:"Spaced repetition has been found to be more effective than",o:["sleeping after study.","reviewing material at increasing intervals.","studying in one long session.","testing oneself in the evening."],a:2},
+{k:"fill",q:"Volunteers who ______ after learning recalled more than those who stayed awake.",a:["slept","sleep"]}]},
+{t:"Green Roofs and Urban Heat",x:[
+"Cities are often several degrees warmer than the surrounding countryside, a phenomenon known as the urban heat island effect. Dark surfaces such as asphalt and roof tiles absorb sunlight during the day and release it slowly at night, while buildings block the wind that would otherwise carry heat away. In heatwaves this can be dangerous: during the 2003 European summer, elderly residents of cities were among the worst affected.",
+"One response is to cover roofs with vegetation. A green roof consists of a waterproof layer, a growing medium and plants, usually hardy species such as sedum that need little water. Studies in Toronto estimated that if all suitable roofs in the city were greened, the temperature on the hottest days could fall by up to two degrees Celsius. Green roofs also absorb rainwater, reducing the risk of flooding, and they can lower energy bills by insulating the building below.",
+"The main obstacle is cost. Installing a green roof can cost twice as much as a conventional one, and older buildings may not be strong enough to carry the extra weight. Some cities, including Copenhagen, have therefore made green roofs compulsory on new buildings, while others offer subsidies to owners who install them."],
+q:[
+{k:"tf",q:"Dark surfaces release the heat they have absorbed soon after sunset.",a:"FALSE"},
+{k:"tf",q:"Toronto researchers predicted that greening all suitable roofs could lower peak temperatures by up to two degrees.",a:"TRUE"},
+{k:"tf",q:"Green roofs are more popular in Europe than in North America.",a:"NOT GIVEN"},
+{k:"mc",q:"Why are sedum plants commonly used on green roofs?",o:["They reduce noise.","They need little water.","They cover roofs faster.","They attract insects."],a:1},
+{k:"mc",q:"What problem may affect older buildings?",o:["Their roofs are usually too steep.","Plants grow poorly on old tiles.","They may not be strong enough to bear the extra weight.","They cannot be insulated."],a:2},
+{k:"fill",q:"Green roofs reduce the risk of ______ by absorbing rainwater.",a:["flooding"]},
+{k:"fill",q:"Copenhagen has made green roofs ______ on new buildings.",a:["compulsory"]}]}
+];
+let tm=null,cur=null;
+function clock(sec,end){startTotal();clearInterval(tm);let s=sec;const f=()=>{$("clock").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};f();
+tm=setInterval(()=>{s--;f();if(s<=0){clearInterval(tm);end&&end()}},1000)}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x==b));["l","r","w","s"].forEach(id=>$(id).classList.toggle("hide",id!=b.dataset.t))});
+let T0=0,TT=null;
+function startTotal(){if(T0)return;T0=Date.now();TT=setInterval(()=>{const t=Math.floor((Date.now()-T0)/1000),h=Math.floor(t/3600),m=String(Math.floor(t%3600/60)).padStart(2,"0"),x=String(t%60).padStart(2,"0");$("total").textContent=(h?h+":":"")+m+":"+x},1000)}
+/* Grading */
+const B={};
+const half=a=>Math.round(a*2)/2;
+function upd(){const k=["l","r","w","s"],nm={l:"Listening",r:"Reading",w:"Writing",s:"Speaking"};
+if(!k.some(x=>B[x]!==undefined))return;
+let h="<h3>Итог</h3>"+k.map(x=>"<div>"+nm[x]+": <b>"+(B[x]!==undefined?B[x]:"не пройден")+"</b></div>").join("");
+if(k.every(x=>B[x]!==undefined))h+='<p class="mute" style="margin:10px 0 0">Общий балл</p><div class="big">'+half((B.l+B.r+B.w+B.s)/4)+'</div>';
+const o=$("overall");o.innerHTML=h;o.classList.remove("hide");hsave();hrender();cert()}
+async function ask(prompt){const c=window.claude&&await window.claude.use("sample");if(!c)throw new Error("na");
+const r=await c(prompt,{cache:false});const t=r.text.replace(/```json|```/g,"").trim();return JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1))}
+function show(el,title,rows,d,note){el.textContent="";
+const add=(tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;el.appendChild(e);return e};
+const list=a=>{const u=document.createElement("ul");(a||[]).forEach(t=>{const li=document.createElement("li");li.textContent=String(t);u.appendChild(li)});el.appendChild(u)};
+add("p","Оценка Claude: "+title,"mute");add("div",String(d.overall),"big");
+rows.forEach(r=>add("div",r[0]+": "+r[1]));
+add("p",String(d.summary)).style.marginTop="10px";
+add("h3","Сильные стороны");list(d.strengths);
+add("h3","Что улучшить");list(d.improvements);
+if(note)add("p",note,"mute");el.scrollIntoView()}
+const JSONFMT='Верни ТОЛЬКО JSON без пояснений. summary, strengths и improvements пиши по-русски; в improvements цитируй конкретные фразы из текста на английском и давай исправление. strengths: 2-3 пункта, improvements: 3 пункта. ';
+$("wsend").onclick=async()=>{const t=$("essay").value.trim(),n=t?t.split(/\s+/).length:0,m=$("wres");m.classList.remove("hide");
+if(n<60){m.textContent="Напишите хотя бы 60 слов, чтобы оценка имела смысл.";return}
+clearInterval(tm);$("clock").textContent="--:--";$("wsend").disabled=true;m.textContent="Claude проверяет эссе...";
+try{const d=await ask('Ты строгий экзаменатор IELTS. Оцени эссе Writing Task 2 по официальным критериям, каждый от 0 до 9 с шагом 0.5: tr (Task Response), cc (Coherence and Cohesion), lr (Lexical Resource), gra (Grammatical Range and Accuracy). Будь реалистичным и не завышай баллы. Если слов меньше 250, снизь tr. Тема: "Some people think that universities should focus on teaching academic skills, while others believe they should prepare students for employment. Discuss both views and give your own opinion." '+JSONFMT+'Формат: {"tr":0,"cc":0,"lr":0,"gra":0,"summary":"","strengths":[],"improvements":[]}\n\nЭссе ('+n+' слов):\n'+t);
+d.overall=half((d.tr+d.cc+d.lr+d.gra)/4);B.w2=d.overall;setW();
+show(m,"Writing Task 2",[["Task Response",d.tr],["Coherence and Cohesion",d.cc],["Lexical Resource",d.lr],["Grammatical Range and Accuracy",d.gra]],d,n<250?"В эссе меньше 250 слов: на экзамене это снижает балл за Task Response.":"");upd();$("nx_w2").classList.remove("hide")}
+catch(e){m.textContent="В этой версии теста автоматической оценки нет. Скопируйте текст и проверьте его у преподавателя или в Claude, затем введите band в блоке «Ввести баллы вручную» внизу страницы."}
+$("wsend").disabled=false};
+$("ssend").onclick=async()=>{const t=$("stext").value.trim(),n=t?t.split(/\s+/).length:0,m=$("sres");m.classList.remove("hide");
+if(n<60){m.textContent="Нужна расшифровка хотя бы из 60 слов.";return}
+$("ssend").disabled=true;m.textContent="Claude проверяет ответ...";
+try{const d=await ask('Ты строгий экзаменатор IELTS Speaking. Ниже расшифровка ответа на Part 2 (тема: "Describe a time when you learned something new"). Оцени по критериям от 0 до 9 с шагом 0.5: fc (Fluency and Coherence), lr (Lexical Resource), gra (Grammatical Range and Accuracy). Произношение по тексту не оценивай. Будь реалистичным и не завышай баллы. '+JSONFMT+'Формат: {"fc":0,"lr":0,"gra":0,"summary":"","strengths":[],"improvements":[]}\n\nРасшифровка ('+n+' слов):\n'+t);
+d.overall=half((d.fc+d.lr+d.gra)/3);B.s=d.overall;
+show(m,"Speaking Part 2",[["Fluency and Coherence",d.fc],["Lexical Resource",d.lr],["Grammatical Range and Accuracy",d.gra]],d,"Балл считается по трём критериям: произношение по тексту оценить нельзя, поэтому на экзамене результат может отличаться.");upd();$("nx_s").classList.remove("hide")}
+catch(e){m.textContent="В этой версии теста автоматической оценки нет. Скопируйте текст и проверьте его у преподавателя или в Claude, затем введите band в блоке «Ввести баллы вручную» внизу страницы."}
+$("ssend").disabled=false};
+/* Listening */
+const mus="Welcome to the City Maritime Museum. Before we begin, a few practical points. The museum has recently been renovated, and the main change is that the café has moved from the ground floor to the top floor, where visitors can enjoy views of the harbour. Photography is allowed in all galleries except the Treasure Room, because flash can damage the old maps. Our guided tours last ninety minutes and begin at eleven and at two o’clock. If you are travelling with children, you might like to try the family trail, which is free and available at the information desk. Finally, please note that the museum closes early on Fridays, at four o’clock, rather than six.";
+const L=[
+{t:"Part 1: Booking a course",d:"Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+s:[[0,"Good morning, Riverside Language Centre. How can I help you?"],[1,"Hello, I’d like to book a place on your evening English course."],[0,"Certainly. Can I take your name?"],[1,"It’s Maria Kowalski. That’s K, O, W, A, L, S, K, I."],[0,"Thank you. And which day would you prefer? Classes run on Monday, Wednesday and Thursday."],[1,"Wednesday is best for me, because I work late on Mondays."],[0,"Fine. The course starts on the fourteenth of October, and it costs two hundred and forty pounds."],[1,"Could I pay by card?"],[0,"Yes, but you must pay at least a week before the start. And please bring a passport photo to the first lesson."],[1,"Great, I’ll do that. Thank you very much."]],
+q:[{k:"fill",q:"Student’s surname: ______",a:["kowalski"],show:"Kowalski"},
+{k:"fill",q:"Day of class: ______",a:["wednesday"],show:"Wednesday"},
+{k:"fill",q:"Course starts on: ______",a:["14 october","october 14","14 oct"],show:"14 October"},
+{k:"fill",q:"Course fee: £ ______",a:["240"],show:"240"},
+{k:"fill",q:"Bring to the first lesson: a ______",a:["passport photo","photo","passport photograph"],show:"passport photo"}]},
+{t:"Part 2: Museum guide",d:"Choose the correct letter, A, B or C.",
+s:mus.match(/[^.]+\./g).map(x=>[0,x.trim()]),
+q:[{k:"mc",q:"What has changed since the renovation?",o:["The café is on a different floor.","The entrance is in a new place.","Tickets are cheaper."],a:0},
+{k:"mc",q:"Photography is NOT allowed in",o:["all galleries.","the Treasure Room.","the café."],a:1},
+{k:"mc",q:"How long does a guided tour last?",o:["60 minutes","90 minutes","2 hours"],a:1},
+{k:"mc",q:"The family trail is",o:["free of charge.","available only at weekends.","sold at the café."],a:0},
+{k:"mc",q:"On Fridays the museum closes at",o:["6 p.m.","5 p.m.","4 p.m."],a:2}]}
+];
+let lq=0;const li=[];
+const norm=v=>v.toLowerCase().replace(/[£,]/g,"").replace(/(\d)(th|st|nd|rd)\b/g,"$1").replace(/\b(of|the|pounds)\b/g,"").replace(/\s+/g," ").trim();
+const wait=(sec,msg)=>new Promise(r=>{$("lmsg").textContent=msg;clock(sec,r)});
+function speak(lines){return new Promise(res=>{
+if(!window.speechSynthesis){res(false);return}
+const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>(/GB/i.test(b.lang)?1:0)-(/GB/i.test(a.lang)?1:0));
+let i=0,started=false;
+const guard=setTimeout(()=>{if(!started){speechSynthesis.cancel();res(false)}},6000);
+const next=()=>{if(i>=lines.length){res(true);return}
+const [who,t]=lines[i];const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;
+if(all.length)u.voice=who?(all[1]||all[0]):all[0];u.pitch=who?1.25:1;
+u.onstart=()=>{started=true;clearTimeout(guard)};
+u.onend=()=>{i++;setTimeout(next,450)};u.onerror=()=>{if(!started){clearTimeout(guard);res(false)}else{i++;next()}};
+speechSynthesis.speak(u)};
+next()})}
+function lrender(i){const p=L[i];let h='<div class="card"><h3>'+p.t+'</h3><p class="mute">'+p.d+'</p>';
+p.q.forEach(q=>{lq++;q.n=lq;li.push(q);let c="";
+if(q.k=="fill")c='<input type="text" id="la'+lq+'" autocomplete="off" aria-label="Answer">';
+else c='<select id="la'+lq+'"><option value="">Choose</option>'+q.o.map((o,j)=>'<option value="'+j+'">'+"ABC"[j]+". "+o+'</option>').join("")+'</select>';
+h+='<div class="q"><div><b>'+lq+".</b> "+q.q+'</div>'+c+'<div id="lf'+lq+'"></div></div>'});
+$("lbody").insertAdjacentHTML("beforeend",h+"</div>")}
+function lband(s){const x=Math.round(s*4);return x>=39?9:x>=37?8.5:x>=35?8:x>=32?7.5:x>=30?7:x>=26?6.5:x>=23?6:x>=18?5.5:x>=16?5:x>=13?4.5:x>=10?4:x>=8?3.5:x>=6?3:2.5}
+function lsubmit(){clearInterval(tm);$("clock").textContent="--:--";$("lstat").classList.add("hide");let s=0;
+li.forEach(q=>{const el=$("la"+q.n);el.disabled=true;const v=el.value.trim();let ok,ans;
+if(q.k=="fill"){ok=q.a.map(norm).includes(norm(v));ans=q.show}else{ok=v!==""&&+v===q.a;ans="ABC"[q.a]+". "+q.o[q.a]}
+if(ok)s++;$("lf"+q.n).innerHTML=ok?'<span class="good">Верно</span>':'<span class="wrong">Неверно.</span> <span class="mute">Правильный ответ: '+ans+'</span>'});
+const tx=L.map(p=>"<p><b>"+p.t+"</b><br>"+p.s.map(x=>x[1]).join(" ")+"</p>").join("");
+B.l=lband(s);upd();$("nx_l").classList.remove("hide");const r=$("lres");r.classList.remove("hide");
+r.innerHTML='<p class="mute">Listening, примерный результат</p><div class="big">'+lband(s)+'</div><p><b>'+s+' из 10</b> верных ответов. Балл пересчитан на 40 вопросов и является ориентировочным.</p><details><summary>Показать текст записи</summary><div style="margin-top:8px" lang="en">'+tx+'</div></details>';r.scrollIntoView()}
+async function lrun(){
+$("lintro").classList.add("hide");$("lbody").classList.remove("hide");$("lstat").classList.remove("hide");
+for(let i=0;i<L.length;i++){lrender(i);
+await wait(20,"Прочитайте вопросы части "+(i+1)+". Запись начнётся через 20 секунд.");
+$("clock").textContent="--:--";$("lmsg").textContent="Идёт запись. Слушайте внимательно: повтора не будет.";
+const ok=await speak(L[i].s);
+if(!ok){$("lbody").insertAdjacentHTML("beforeend",'<div class="card" lang="en"><p class="mute" lang="ru">Озвучка недоступна в этом браузере, поэтому текст части '+(i+1)+' показан письменно.</p><p>'+L[i].s.map(x=>x[1]).join(" ")+'</p></div>')}
+await wait(15,"Проверьте ответы части "+(i+1)+".")}
+lsubmit()}
+$("lstart").onclick=()=>{$("lstart").disabled=true;
+try{if(window.speechSynthesis){speechSynthesis.getVoices();const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}}catch(e){}
+lrun()};
+/* Task 1 and history */
+const CD=[["A",42,55],["B",30,24],["C",55,61],["D",18,33]];
+(()=>{let g="";for(let t=0;t<=60;t+=20){const y=190-t*2.8;g+='<line x1="40" x2="410" y1="'+y+'" y2="'+y+'" stroke="var(--line)"/><text x="34" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+t+'%</text>'}
+CD.forEach((c,i)=>{const bx=44+i*92;[[c[1],"var(--mute)"],[c[2],"var(--acc)"]].forEach((b,j)=>{const h=b[0]*2.8;g+='<rect x="'+(bx+j*34)+'" y="'+(190-h)+'" width="30" height="'+h+'" fill="'+b[1]+'"/><text x="'+(bx+j*34+15)+'" y="'+(186-h)+'" text-anchor="middle" font-size="11" fill="var(--ink)">'+b[0]+'</text>'});g+='<text x="'+(bx+32)+'" y="208" text-anchor="middle" font-size="12" fill="var(--ink)">Country '+c[0]+'</text>'});
+g+='<rect x="130" y="222" width="10" height="10" fill="var(--mute)"/><text x="146" y="231" font-size="11" fill="var(--ink)">2000</text><rect x="210" y="222" width="10" height="10" fill="var(--acc)"/><text x="226" y="231" font-size="11" fill="var(--ink)">2020</text>';
+$("chart").innerHTML='<svg viewBox="0 0 420 240" role="img" aria-label="Bar chart: weekly public transport use, 2000 and 2020" style="width:100%;max-width:520px">'+g+'</svg>'})();
+function setW(){B.w=(B.w1!==undefined&&B.w2!==undefined)?half((B.w1+2*B.w2)/3):(B.w2!==undefined?B.w2:B.w1);upd()}
+$("essay1").oninput=()=>{const t=$("essay1").value.trim();$("wc1").textContent=t?t.split(/\s+/).length:0};
+$("w1start").onclick=()=>{$("w1start").disabled=true;$("w1box").classList.remove("hide");$("essay1").focus();clock(1200,()=>{$("essay1").readOnly=true})};
+$("wsend1").onclick=async()=>{const t=$("essay1").value.trim(),n=t?t.split(/\s+/).length:0,m=$("wres1");m.classList.remove("hide");
+if(n<40){m.textContent="Напишите хотя бы 40 слов, чтобы оценка имела смысл.";return}
+clearInterval(tm);$("clock").textContent="--:--";$("wsend1").disabled=true;m.textContent="Claude проверяет работу...";
+try{const d=await ask('Ты строгий экзаменатор IELTS Academic. Оцени Writing Task 1 по официальным критериям, каждый от 0 до 9 с шагом 0.5: ta (Task Achievement: точность данных, общий обзор, ключевые особенности), cc (Coherence and Cohesion), lr (Lexical Resource), gra (Grammatical Range and Accuracy). Будь реалистичным и не завышай баллы. Если слов меньше 150, снизь ta. Данные диаграммы (доля взрослых, пользующихся общественным транспортом не реже раза в неделю, 2000 и 2020 годы): Country A 42% и 55%, Country B 30% и 24%, Country C 55% и 61%, Country D 18% и 33%. '+JSONFMT+'Формат: {"ta":0,"cc":0,"lr":0,"gra":0,"summary":"","strengths":[],"improvements":[]}\n\nРабота ('+n+' слов):\n'+t);
+d.overall=half((d.ta+d.cc+d.lr+d.gra)/4);B.w1=d.overall;
+show(m,"Writing Task 1",[["Task Achievement",d.ta],["Coherence and Cohesion",d.cc],["Lexical Resource",d.lr],["Grammatical Range and Accuracy",d.gra]],d,n<150?"Меньше 150 слов: на экзамене это снижает балл за Task Achievement. Итог Writing считается так: Task 1 даёт треть, Task 2 две трети.":"Итог Writing считается так: Task 1 даёт треть, Task 2 две трети.");setW();$("nx_w1").classList.remove("hide")}
+catch(e){m.textContent="В этой версии теста автоматической оценки нет. Скопируйте текст и проверьте его у преподавателя или в Claude, затем введите band в блоке «Ввести баллы вручную» внизу страницы."}
+$("wsend1").disabled=false};
+const SID=Date.now(),HK="ielts-mock-history";
+const hload=()=>{try{return JSON.parse(localStorage.getItem(HK))||[]}catch(e){return[]}};
+function hsave(){try{const h=hload().filter(x=>x.id!=SID);h.push({id:SID,l:B.l,r:B.r,w:B.w,s:B.s});localStorage.setItem(HK,JSON.stringify(h.slice(-10)))}catch(e){}}
+function hrender(){const h=hload().reverse(),el=$("hist");if(!h.length){el.classList.add("hide");return}
+const f=v=>typeof v=="number"?v:"–";
+el.innerHTML="<h3>История прохождений</h3>"+h.map(x=>{const v=[x.l,x.r,x.w,x.s],all=v.every(y=>typeof y=="number");return '<div class="q">'+new Date(+x.id||0).toLocaleDateString("ru-RU")+": L "+f(x.l)+", R "+f(x.r)+", W "+f(x.w)+", S "+f(x.s)+(all?" <b>Общий: "+half(v.reduce((a,b)=>a+b,0)/4)+"</b>":"")+"</div>"}).join("");el.classList.remove("hide")}
+hrender();
+function cert(){const k=["l","r","w","s"],w=$("certwrap");
+if(!k.every(x=>B[x]!==undefined)){w.classList.add("hide");return}
+clearInterval(TT);$("ct").textContent=$("total").textContent;
+const o=half((B.l+B.r+B.w+B.s)/4);k.forEach((x,i)=>$("c"+(i+1)).textContent=B[x].toFixed(1));$("c5").textContent=o.toFixed(1);
+$("cefr").textContent="Estimated CEFR level: "+(o>=8.5?"C2":o>=7?"C1":o>=5.5?"B2":o>=4?"B1":"A2 or below");
+$("cid").textContent="PR-"+String(T0||Date.now()).slice(-8);$("cd").textContent=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});w.classList.remove("hide");w.scrollIntoView()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const g=b.dataset.go;if(g[0]=="#"){const t=document.querySelector(g);if(t)t.scrollIntoView({behavior:"smooth"})}else{document.querySelector('.tab[data-t="'+g+'"]').click();window.scrollTo(0,0)}});
+$("mset").onclick=()=>{const w=parseFloat($("mw").value),x=parseFloat($("ms").value);if(w>=0&&w<=9)B.w=half(w);if(x>=0&&x<=9)B.s=half(x);upd()};
+$("cname").oninput=()=>{$("cn").textContent=$("cname").value.trim()||"Candidate"};
+$("cprint").onclick=()=>{try{window.print()}catch(e){}};
+/* Reading */
+let n=0;const items=[];
+function build(){let h="";n=0;P.forEach(p=>{h+='<div class="card"><h3>'+p.t+'</h3><div class="grid"><div class="pass">'+p.x.map(t=>"<p>"+t+"</p>").join("")+'</div><div>';
+p.q.forEach(q=>{n++;q.n=n;items.push(q);let c="";
+if(q.k=="tf")c='<select id="a'+n+'"><option value="">Choose</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select>';
+if(q.k=="mc")c='<select id="a'+n+'"><option value="">Choose</option>'+q.o.map((o,i)=>'<option value="'+i+'">'+"ABCD"[i]+". "+o+'</option>').join("")+'</select>';
+if(q.k=="fill")c='<input type="text" id="a'+n+'" autocomplete="off" aria-label="Answer">';
+h+='<div class="q"><div><b>'+n+".</b> "+q.q+'</div>'+c+'<div id="f'+n+'"></div></div>'});
+h+='</div></div></div>'});
+h+='<button class="btn" id="rsub">Завершить и проверить</button>';$("rbody").innerHTML=h;$("rsub").onclick=submitR}
+function band(s){const x=Math.round(s*40/items.length);return x>=39?9:x>=37?8.5:x>=35?8:x>=33?7.5:x>=30?7:x>=27?6.5:x>=23?6:x>=19?5.5:x>=15?5:x>=13?4.5:x>=10?4:x>=8?3.5:x>=6?3:2.5}
+function submitR(){clearInterval(tm);$("clock").textContent="--:--";let s=0;
+items.forEach(q=>{const el=$("a"+q.n);el.disabled=true;const v=el.value.trim();let ok,ans;
+if(q.k=="fill"){ok=q.a.includes(v.toLowerCase());ans=q.a[0]}else if(q.k=="mc"){ok=v!==""&&+v===q.a;ans="ABCD"[q.a]+". "+q.o[q.a]}else{ok=v===q.a;ans=q.a}
+if(ok)s++;$("f"+q.n).innerHTML=ok?'<span class="good">Верно</span>':'<span class="wrong">Неверно.</span> <span class="mute">Правильный ответ: '+ans+'</span>'});
+B.r=band(s);upd();$("nx_r").classList.remove("hide");const r=$("rres");r.classList.remove("hide");$("rsub").classList.add("hide");
+r.innerHTML='<p class="mute">Reading, примерный результат</p><div class="big">'+band(s)+'</div><p><b>'+s+' из '+items.length+'</b> верных ответов. Балл пересчитан на 40 вопросов по шкале Academic Reading и является ориентировочным.</p><button class="btn alt" onclick="location.reload()">Пройти заново</button>';r.scrollIntoView()}
+$("rstart").onclick=()=>{$("rintro").classList.add("hide");build();$("rbody").classList.remove("hide");clock(1800,submitR)};
+/* Writing */
+function wcount(){const t=$("essay").value.trim();const c=t?t.split(/\s+/).length:0;$("wc").textContent=c;$("wh").textContent=c>=250?"(минимум выполнен)":"(минимум 250)"}
+$("essay").oninput=wcount;
+$("wstart").onclick=()=>{$("wstart").disabled=true;$("wbox").classList.remove("hide");$("essay").focus();clock(2400,()=>{$("essay").readOnly=true;$("wmsg").textContent="Время вышло. Скопируйте текст и проверьте его у преподавателя или в Claude."})};
+$("wcopy").onclick=async()=>{try{await navigator.clipboard.writeText($("essay").value);$("wcopy").textContent="Скопировано"}catch(e){$("essay").select();$("wcopy").textContent="Выделено: нажмите Ctrl+C"}};
+/* Speaking */
+$("sstart").onclick=()=>{$("sstart").disabled=true;$("sstate").textContent="Подготовка: 1 минута. Делайте заметки.";
+clock(60,()=>{$("sstate").textContent="Говорите! У вас 2 минуты.";clock(120,()=>{$("sstate").textContent="Время вышло. Остановите запись."})})};
+</script>
+</body>
+</html>
